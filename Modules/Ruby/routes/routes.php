@@ -36,6 +36,14 @@ Route::group(['middleware' => ['auth', 'can:ruby']], function () {
         Route::post('export', 'AttendanceController@postExport')->name('export');
     });
 
+    Route::prefix('notices')->as('notices.')->group(function () {
+        Route::get('/', 'NoticeController@getIndex')->name('index');
+        Route::post('/', 'NoticeController@postIndex');
+        Route::post('create', 'NoticeController@postCreateOrUpdate')->name('create')->middleware('can:manage-notices');
+        Route::post('update', 'NoticeController@postCreateOrUpdate')->name('update')->middleware('can:manage-notices');
+        Route::post('delete', 'NoticeController@postDelete')->name('delete')->middleware('can:manage-notices');
+    });
+
     Route::prefix('documents')->as('documents.')->group(function () {
         Route::get('download/{filename}', 'DocumentController@getDocument')->name('download');
     });

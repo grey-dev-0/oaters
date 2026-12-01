@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-27
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Let's create the notices page (spec 004), try to deduce its purpose and functions from its current database schema and corresponding eloquent models. this new spec should be based on the git branch of the current one (003)."
 

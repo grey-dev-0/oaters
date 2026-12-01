@@ -51,11 +51,13 @@ Ruby's master layout is the first adopter of the Common-owned language switcher:
 - **Hierarchical Structure**: Build complex organizational charts with manager-employee relationships
 - **Department Heads**: Automatically identify department leadership
 
-#### 7. Notices & Communications
-- **Company Notices**: Broadcast announcements to employees
-- **Notice Types**: Support for notices, warnings, and terminations
-- **Targeted Communications**: Send notices to specific employees
-- **Payroll-Linked Notices**: Associate notices with payroll payments
+#### 7. Notices Record Trail
+- **Formal Records**: The Personnel → Notices page surfaces the `r_notices` record trail — each record is a typed entry (notice, warning or termination) with free-text content, issued by an author (the signed-in HR member, recorded automatically and never editable) about a recipient (the staff member it concerns)
+- **Record Trail Review**: The list shows recipient, author, type, content and issue date, newest first, with long content elided behind a see-more/see-less toggle; recipients and authors are searchable by name (matching all members, including deactivated ones), filterable by type and issue date range, with combinable filters and a one-action clear
+- **Issuing & Management**: Permitted users issue records through a modal (recipient picker over active members, type, content); edits change recipient/type/content only — author and issue date are preserved as provenance — and deletion is confirmation-guarded and permanent. A member's unchanged (deactivated) recipient stays valid on edit
+- **Permission Model**: A dedicated `manage-notices` permission (seeded to general manager, HR manager and HR assistant) gates issuing, editing and deleting; viewing the trail is open to every Ruby user. The seeder is idempotent, so tenant re-seeds grant the permission safely
+- **Lifecycle Anchors**: Members holding notices (as recipient or author) are refused permanent removal — the retention rule — and their records survive deactivation. A record's optional payroll payment link renders read-only
+- **Bilingual & RTL**: The whole surface ships English/Arabic with right-to-left mirroring inherited from the [language switcher](../development/language-switcher.md)
 
 ## Technical Architecture
 

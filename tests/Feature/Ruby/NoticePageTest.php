@@ -186,6 +186,37 @@ class NoticePageTest extends StaffTestCase
         $this->assertSame('2026-05-01 10:00:00', $rows[0]['payroll_payment']['paid_at'], 'the linked payment renders on the row');
     }
 
+    public function test_the_navbar_marks_the_notices_link_active(): void
+    {
+        // The module layout's navbar renders the signed-in member's profile name.
+        $profile = Contact::create(['name' => 'Active State Profile', 'job' => 'HR']);
+        auth()->user()->contact()->save($profile);
+
+        // Inline blade directives leave doubled spaces; normalize before matching.
+        $normalized = fn (string $content) => preg_replace('/\s+/', ' ', $content);
+
+        $response = $this->get('r/notices')->assertOk();
+
+        $this->assertStringContainsString(
+            'active in-dropdown url="'.url('r/notices').'"',
+            $normalized($response->getContent()),
+            'the notices nav-item must carry the active marker on the notices page'
+        );
+
+        $other = $this->get('r/attendance')->assertOk();
+
+        $this->assertStringNotContainsString(
+            'active in-dropdown url="'.url('r/notices').'"',
+            $normalized($other->getContent()),
+            'the notices nav-item must not be active elsewhere'
+        );
+        $this->assertStringContainsString(
+            'active in-dropdown url="'.url('r/attendance').'"',
+            $normalized($other->getContent()),
+            'the attendance nav-item keeps its active marker'
+        );
+    }
+
     public function test_the_page_is_viewable_without_the_manage_permission(): void
     {
         $viewer = $this->actingAsTeamLead();

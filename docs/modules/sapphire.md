@@ -24,7 +24,7 @@
 #### 3. User Management
 - **User Registration**: Create user accounts within tenant organizations
 - **User Profiles**: Manage user information and preferences
-- **Contact Integration**: Users link to Contact records from Common module for extended information
+- **Contact Integration**: Users link to Contact records from Common module for extended information — structurally: account provisioning (the only production user-creation path, invoked from Ruby's staff form) requires an existing, unlinked personnel contact, refuses already-linked contacts (re-provisioning would orphan the previous login), and creates the account and the link atomically. A unique constraint on `lc_contacts.user_id` (Common migration) keeps the link one-to-one
 - **User Status**: Active, inactive, suspended user states
 
 #### 4. Role-Based Access Control (RBAC)

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Modules\Ruby\App\Http\Requests\SettingRequest;
 use Modules\Ruby\App\Models\DepartmentLocale;
 use Modules\Ruby\App\Models\Punch;
+use Modules\Ruby\App\Support\ContactVisibility;
 use Modules\Ruby\App\Support\Punctuality;
 use Modules\Sapphire\App\Models\RoleLocale;
 use OpenSpout\Common\Entity\Row;
@@ -140,14 +141,24 @@ class AttendanceController extends Controller
 
     /**
      * The attendance feed base query shared by the table and the exporter.
+     * Scoped to the viewer's tier (FR-018): own punches, managed
+     * departments' members, or the whole organization for
+     * manage-attendance-settings holders - the export inherits the scope by
+     * sharing this query.
      *
      * @return \Illuminate\Database\Eloquent\Builder
      */
     private function attendanceQuery()
     {
-        return Punch::with([
+        $query = Punch::with([
             'contact' => fn ($q) => $q->withRoles()->withDepartments(),
         ])->select('r_punches.*');
+
+        if (($ids = ContactVisibility::ids(request()->user(), 'manage-attendance-settings')) !== null) {
+            $query->whereIn('r_punches.contact_id', $ids);
+        }
+
+        return $query;
     }
 
     /**

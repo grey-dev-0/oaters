@@ -8,6 +8,7 @@ use Illuminate\Validation\ValidationException;
 use Modules\Common\App\Models\Contact;
 use Modules\Ruby\App\Http\Requests\NoticeRequest;
 use Modules\Ruby\App\Models\Notice;
+use Modules\Ruby\App\Support\ContactVisibility;
 
 class NoticeController extends Controller
 {
@@ -76,14 +77,23 @@ class NoticeController extends Controller
      * The notices record trail: recipient, author, type, content, optional
      * payroll payment anchor - newest first (the blade's default order).
      * Recipient and author render even when the member is deactivated (F-101).
+     * Scoped to the viewer's tier (FR-018): own records (issued or
+     * concerning), managed departments' members, or the whole organization
+     * for manage-notices holders.
      */
     private function noticesQuery()
     {
-        return Notice::with([
+        $query = Notice::with([
             'author' => fn ($author) => $author->withTrashed(),
             'recipient' => fn ($recipient) => $recipient->withTrashed(),
             'payrollPayment',
         ])->select('r_notices.*');
+
+        if (($ids = ContactVisibility::ids(request()->user(), 'manage-notices')) !== null) {
+            $query->where(fn ($query) => $query->whereIn('author_id', $ids)->orWhereIn('contact_id', $ids));
+        }
+
+        return $query;
     }
 
     /**

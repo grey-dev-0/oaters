@@ -16,6 +16,12 @@ class NoticePageTest extends StaffTestCase
     {
         parent::setUp();
 
+        // The scoped trail needs the organization-wide tier for these classic
+        // list assertions (FR-018): the default contactless actor holds only ruby.
+        $this->hrRole()->givePermissionTo(
+            \Spatie\Permission\Models\Permission::findOrCreate('manage-notices')
+        );
+
         $this->manager = $this->makeMember('Trail Manager');
     }
 
@@ -249,8 +255,15 @@ class NoticePageTest extends StaffTestCase
 
     public function test_contactless_user_without_permission_cannot_issue(): void
     {
-        // Sanity guard for the permission model: the bare harness user holds
-        // the hr-manager role but manage-notices was never granted to it here.
+        // Sanity guard for the permission model: a module user whose role was
+        // never granted manage-notices is refused at the route gate.
+        $role = Role::findOrCreate('team-lead');
+        $role->givePermissionTo(\Spatie\Permission\Models\Permission::findOrCreate('ruby'));
+
+        $contactless = User::create(['username' => 'contactless-issuer', 'password' => 'secret-password', 'active' => true]);
+        $contactless->assignRole($role);
+        $this->actingAs($contactless);
+
         $this->postAjax('r/notices/create', ['contact_id' => $this->manager->id, 'type' => 'notice', 'content' => 'x'])->assertForbidden();
     }
 }

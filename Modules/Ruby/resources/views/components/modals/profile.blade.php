@@ -61,9 +61,9 @@
                         <timeline-entry color="success">
                             <strong>@{{leave.ends_at}}</strong> @{{locale.leaves.types[leave.type]}} ({{trans('common::words.end')}})
                         </timeline-entry>
-                        <template-entry v-if="leave.current" color="amber-2">
+                        <timeline-entry v-if="leave.current" color="amber-2">
                             <strong>@{{leave.current}}</strong> @{{locale.leaves.types[leave.type]}} ({{trans('common::words.today')}}, {{trans('ruby::contacts.on_leave')}})
-                        </template-entry>
+                        </timeline-entry>
                         <timeline-entry color="primary">
                             <strong>@{{leave.starts_at}}</strong> @{{locale.leaves.types[leave.type]}} ({{trans('common::words.start')}})
                         </timeline-entry>

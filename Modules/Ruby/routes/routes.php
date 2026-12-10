@@ -44,6 +44,19 @@ Route::group(['middleware' => ['auth', 'can:ruby']], function () {
         Route::post('delete', 'NoticeController@postDelete')->name('delete')->middleware('can:manage-notices');
     });
 
+    Route::prefix('leaves')->as('leaves.')->group(function () {
+        Route::get('/', 'LeaveController@getIndex')->name('index');
+        Route::post('/', 'LeaveController@postIndex');
+        // Self-service: ownership and pending state are enforced in the controller.
+        Route::post('request', 'LeaveController@postRequest')->name('request');
+        Route::post('withdraw', 'LeaveController@postWithdraw')->name('withdraw');
+        Route::post('create', 'LeaveController@postCreateOrUpdate')->name('create')->middleware('can:manage-leaves');
+        Route::post('update', 'LeaveController@postCreateOrUpdate')->name('update')->middleware('can:manage-leaves');
+        Route::post('approve', 'LeaveController@postApprove')->name('approve')->middleware('can:manage-leaves');
+        Route::post('reject', 'LeaveController@postReject')->name('reject')->middleware('can:manage-leaves');
+        Route::post('delete', 'LeaveController@postDelete')->name('delete')->middleware('can:manage-leaves');
+    });
+
     Route::prefix('documents')->as('documents.')->group(function () {
         Route::get('download/{filename}', 'DocumentController@getDocument')->name('download');
     });

@@ -6,6 +6,15 @@ use Modules\Ruby\App\Support\Punctuality;
 
 class PunctualityColumnTest extends AttendanceTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The scoped feed needs the organization-wide tier for these classic
+        // feed assertions (FR-018): the default contactless actor holds only ruby.
+        $this->grantSettingsPermission();
+    }
+
     public function test_renders_all_six_punctuality_rule_cells(): void
     {
         $shift = $this->makeShift();

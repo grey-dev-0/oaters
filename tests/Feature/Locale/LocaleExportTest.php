@@ -10,6 +10,16 @@ use Tests\Feature\Ruby\AttendanceTestCase;
 
 class LocaleExportTest extends AttendanceTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The scoped feed (and its export) needs the organization-wide tier
+        // for these classic assertions (FR-018): the default contactless
+        // actor holds only ruby.
+        $this->grantSettingsPermission();
+    }
+
     private function export(string $format, array $payload = [])
     {
         return $this->post('r/attendance/export', $this->dataTablesPayload($payload) + ['format' => $format], [

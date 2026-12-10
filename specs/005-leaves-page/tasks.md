@@ -15,12 +15,12 @@ dependencies with siblings in the same phase). `[US*]` maps to the spec's user s
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 [P] Extend `Modules/Ruby/Database/Seeders/PermissionSeeder.php`: add the
+- [x] T001 [P] Extend `Modules/Ruby/Database/Seeders/PermissionSeeder.php`: add the
       `manage-leaves` permission (guard `web`, `Permission::firstOrCreate`) and grant it
       to `general-manager`, `hr-manager`, `hr-assistant` (mirroring the `manage-notices`
       grant, which excludes `financial-manager` and below); leave the legacy unused
       `view-leaves` row untouched.
-- [ ] T002 [P] Author the page string catalogs `Modules/Ruby/resources/lang/en/leaves.php`
+- [x] T002 [P] Author the page string catalogs `Modules/Ruby/resources/lang/en/leaves.php`
       and `Modules/Ruby/resources/lang/ar/leaves.php` (keep the existing `types` keys):
       page title, request button, record button, modal titles (request/record/edit),
       member/start/end labels, `statuses` map (pending/approved/rejected), withdraw
@@ -28,7 +28,7 @@ dependencies with siblings in the same phase). `[US*]` maps to the spec's user s
       rejected/requested/withdrawn), `no_profile` error, and validation messages
       (`type`, `starts_at`, `ends_at` range, `overlap`, `contact_id` required/inactive) —
       following the `ruby::notices` key taxonomy.
-- [ ] T003 [P] Complete `Modules/Ruby/App/Models/Leave.php`: fix the inert
+- [x] T003 [P] Complete `Modules/Ruby/App/Models/Leave.php`: fix the inert
       `$casts` list to `['starts_at' => 'date:Y-m-d', 'ends_at' => 'date:Y-m-d']`
       (preserves `Y-m-d` serialization the profile timeline renders) and add a computed
       `current` attribute (today within `starts_at`/`ends_at` → today formatted `d/m/Y`,
@@ -42,7 +42,7 @@ dependencies with siblings in the same phase). `[US*]` maps to the spec's user s
 **⚠️ Story work (T009 onward) needs T004–T006; T007–T008 (M0) are independent of the
 story track and can run in parallel with it.**
 
-- [ ] T004 Add the leaves route group to `Modules/Ruby/routes/routes.php` inside the
+- [x] T004 Add the leaves route group to `Modules/Ruby/routes/routes.php` inside the
       `auth + can:ruby` group: `GET /leaves` + `POST /leaves` (list + data, named
       `leaves.index`), `POST /leaves/request` + `POST /leaves/withdraw` (named, open to
       module users — ownership enforced in the controller), and `POST /leaves/create`,
@@ -50,7 +50,7 @@ story track and can run in parallel with it.**
       `POST /leaves/delete` (named `leaves.create/update/approve/reject/delete`) each
       behind `->middleware('can:manage-leaves')` — the attendance-settings/notices
       pattern.
-- [ ] T005 [P] Create `Modules/Ruby/App/Support/ContactVisibility.php` (the
+- [x] T005 [P] Create `Modules/Ruby/App/Support/ContactVisibility.php` (the
       `Punctuality` support precedent): `ids(Contact $viewer, string $managePermission):
       ?array` returning `null` when the viewer's user holds the manage permission
       (organization-wide), else `[viewer id] ∪ [contact ids of members of the viewer's
@@ -58,13 +58,13 @@ story track and can run in parallel with it.**
       rows, members via `r_subordinates` rows with `contact_id` in those departments
       (both row shapes; never `Contact::subordinates()` — empty under the staff-form
       shape, research.md).
-- [ ] T006 [P] Fix `Modules/Ruby/resources/views/master.blade.php`: give the navbar
+- [x] T006 [P] Fix `Modules/Ruby/resources/views/master.blade.php`: give the navbar
       identity a username fallback (`auth()->user()->contact?->name` falling back to
       `auth()->user()->username`) — defense-in-depth, since contactless accounts are
       structurally prevented by FR-020 but legacy/corrupt rows must render instead of
       fataling — and add `@if(Route::is('ruby::leaves.index')) active @endif` to the
       Personnel → Leaves nav-item (the notices commit pattern).
-- [ ] T007 [P] Harden `Modules/Sapphire/App/Services/AccountManager.php::provision`
+- [x] T007 [P] Harden `Modules/Sapphire/App/Services/AccountManager.php::provision`
       (FR-020, Sapphire-owned contract): after the existing username-taken check, refuse
       with `AccountException('contact-missing')` when `Contact::whereKey($contactId)`
       does not exist and with `AccountException('already-linked')` when the contact
@@ -73,7 +73,7 @@ story track and can run in parallel with it.**
       `DB::transaction`. Extend `tests/Feature/Ruby/AccountContractTest.php`: provisioning
       with a missing contact or an already-linked contact throws and leaves **no user row
       behind** (the silent bogus-id hole closes).
-- [ ] T008 [P] Add the Common migration
+- [x] T008 [P] Add the Common migration
       `Modules/Common/Database/migrations/2026_12_09_000001_add_unique_index_to_contacts_user_id.php`:
       unique index on `lc_contacts.user_id` (1:1 contact↔account; account-less NULL links
       stay unconstrained — MySQL unique semantics; the Amethyst `a_carts.user_id`
@@ -96,7 +96,7 @@ manager and an HR manager; verify the columns, each filter (member, type, status
 range — alone, combined, cleared) and the three tiers; confirm deactivated members'
 records stay listed in scope.
 
-- [ ] T009 [US1] Implement `Modules/Ruby/App/Http/Controllers/LeaveController.php`
+- [x] T009 [US1] Implement `Modules/Ruby/App/Http/Controllers/LeaveController.php`
       `getIndex`/`postIndex`: page data (active recruited members for the manage modal),
       server-side DataTables over `leavesQuery()` (eager `contact` withTrashed,
       `select('r_leaves.*')`, scope applied via `ContactVisibility::ids(viewer,
@@ -107,7 +107,7 @@ records stay listed in scope.
       mapping (pending → `whereNull('status')`, approved → `status = 1`, rejected →
       `status = 0`), date range via `\DataTablesHelper::filterByDate` on
       `r_leaves.starts_at`.
-- [ ] T010 [US1] Create `Modules/Ruby/resources/views/leaves.blade.php` (attendance
+- [x] T010 [US1] Create `Modules/Ruby/resources/views/leaves.blade.php` (attendance
       page anatomy): master/breadcrumb/card, `vue-datafilter` with four `dt-filter`s
       (member text, type select with localized values, status select with localized
       values, date range on `r_leaves.starts_at`), `vue-datatable` columns (member,
@@ -117,7 +117,7 @@ records stay listed in scope.
       actions partial `Modules/Ruby/resources/views/actions/leaves.blade.php` with the
       withdraw span and the manage spans inside `@can('manage-leaves')` (view-only page
       renders no controls).
-- [ ] T011 [US1] Create `resources/js/ruby/leaves.js` page bundle (Vite auto-discovers
+- [x] T011 [US1] Create `resources/js/ruby/leaves.js` page bundle (Vite auto-discovers
       it): `renderMember` (contact name, bidi-safe), `renderType` (localized label +
       `text-danger` sick / `text-warning` casual / `text-primary` annual from the locale
       push), `renderStatus` (pending `text-warning` / approved `text-success` /
@@ -126,7 +126,7 @@ records stay listed in scope.
       (withdraw only when `row.contact_id === viewer.id && row.status === null`;
       approve/reject hidden when already in that status) — the notices.js
       renderType/renderActions pattern.
-- [ ] T012 [US1] Tests `tests/Feature/Ruby/LeavePageTest.php` (StaffTestCase harness,
+- [x] T012 [US1] Tests `tests/Feature/Ruby/LeavePageTest.php` (StaffTestCase harness,
       hand-built DataTables payloads): the page GET renders 200 for the default
       (contactless) actor — proving the navbar username fallback (T006); columns render
       newest start first; each filter alone and combined narrows exactly within scope
@@ -153,11 +153,11 @@ boundary refusing gracefully as defense-in-depth.
 inverted-range and an overlapping one — only the valid ones store as pending; withdraw
 removes your pending request; a decided record shows no withdraw control.
 
-- [ ] T013 [P] [US2] Create `Modules/Ruby/resources/views/components/modals/leave-request-form.blade.php`
+- [x] T013 [P] [US2] Create `Modules/Ruby/resources/views/components/modals/leave-request-form.blade.php`
       (notice-form pattern): `vue-form` posting to the `leaves.request` route with
       `vue-field`s for type (select: sick/casual/annual), start date and end date; no
       member field; inline `error()` slots.
-- [ ] T014 [US2] Create `Modules/Ruby/App/Http/Requests/LeaveRequest.php`
+- [x] T014 [US2] Create `Modules/Ruby/App/Http/Requests/LeaveRequest.php`
       (NoticeRequest pattern — `authorize(): true`, route `can:` does the gating) and
       implement `postRequest` in `Modules/Ruby/App/Http/Controllers/LeaveController.php`:
       resolve the member as `$request->user()->contact()->first()` (boundary defense —
@@ -168,14 +168,14 @@ removes your pending request; a decided record shows no withdraw control.
       `status null OR 1` where `starts_at <= ends_at(new)` and `ends_at >=
       starts_at(new)` (rejected never conflicts), store with `status => null`,
       localized messages from `ruby::leaves`.
-- [ ] T015 [US2] Implement `postWithdraw` in
+- [x] T015 [US2] Implement `postWithdraw` in
       `Modules/Ruby/App/Http/Controllers/LeaveController.php` (route open to module
       users): load the record by `id`, verify `contact_id === viewer` AND `status IS
       NULL` — else a clean localized 422 (decided or foreign records, first-wins race);
       hard-delete; no confirmation client-side (single action). Wire the request button
       and modal plus the withdraw span in `resources/js/ruby/leaves.js` (viewer push,
       422 field errors in the active language, success toast + `dataTable.draw()`).
-- [ ] T016 [US2] Tests in `tests/Feature/Ruby/LeaveLifecycleTest.php` (ad-hoc role +
+- [x] T016 [US2] Tests in `tests/Feature/Ruby/LeaveLifecycleTest.php` (ad-hoc role +
       permission setup per `NoticeLifecycleTest::actingAsManager`): a valid request
       stores `status null` with the signed-in contact and appears in the feed; inverted
       range → 422 localized; overlap with own pending or approved refused, overlap with
@@ -201,13 +201,13 @@ re-approve the rejected one, record a leave for a member, edit it (status/creati
 unchanged) and delete a spare record; as a regular user the manage controls are absent
 and write POSTs return 403.
 
-- [ ] T017 [P] [US3] Create `Modules/Ruby/resources/views/components/modals/leave-form.blade.php`
+- [x] T017 [P] [US3] Create `Modules/Ruby/resources/views/components/modals/leave-form.blade.php`
       (notice-form pattern): `vue-form` posting to `leaves.create`/`leaves.update`,
       `vue-field` member select2 (active recruited members; unchanged member stays a
       valid prefilled value on edit even if deactivated), type select, start/end date
       fields; edit mode prefills member/type/dates only — status and creation date are
       never form inputs.
-- [ ] T018 [US3] Create `Modules/Ruby/App/Http/Requests/LeaveRecordRequest.php`
+- [x] T018 [US3] Create `Modules/Ruby/App/Http/Requests/LeaveRecordRequest.php`
       (`contact_id` required/integer/exists among active recruited members — unchanged
       member valid on edit; `type required in:sick,casual,annual`; dates as in
       LeaveRequest; overlap rule against the target member excluding the edited
@@ -218,12 +218,12 @@ and write POSTs return 403.
       approve/reject flip `status` with a guarded update (`whereKey(id)->where` not
       already in that status — 0 affected rows → clean localized no-op failure);
       delete hard-removes (bootbox-confirmed client-side).
-- [ ] T019 [US3] Wire the manage flows in `resources/js/ruby/leaves.js`: record/edit
+- [x] T019 [US3] Wire the manage flows in `resources/js/ruby/leaves.js`: record/edit
       modal open + submit with 422 field errors, approve/reject single-action POSTs
       with row-conditional visibility, bootbox-confirmed delete with toast +
       `dataTable.draw()` (contacts.js pattern) — manage controls render only inside the
       blade's `@can('manage-leaves')` partial.
-- [ ] T020 [US3] Tests in `tests/Feature/Ruby/LeaveLifecycleTest.php`: recording stores
+- [x] T020 [US3] Tests in `tests/Feature/Ruby/LeaveLifecycleTest.php`: recording stores
       `status => true` immediately; edit changes member/type/dates only (status and
       `created_at` byte-stable); approve and reject flip status immediately, re-approve
       of a rejected record works, and acting on a record already in the target status
@@ -248,12 +248,12 @@ current/on-leave marker.
 deactivation offered, record stays listed); open that member's profile and see the
 approved-leaves timeline with the amber on-leave entry for a leave covering today.
 
-- [ ] T021 [US4] Fix `Modules/Ruby/resources/views/components/modals/profile.blade.php`:
+- [x] T021 [US4] Fix `Modules/Ruby/resources/views/components/modals/profile.blade.php`:
       the on-leave entry's tag is a typo — change `<template-entry v-if="leave.current"
       color="amber-2">` to `<timeline-entry>` (the registered component); the `current`
       data arrives from the model append (T003) through the existing
       `ContactController::getContact` eager load.
-- [ ] T022 [US4] Tests in `tests/Feature/Ruby/LeaveLifecycleTest.php`: a member holding
+- [x] T022 [US4] Tests in `tests/Feature/Ruby/LeaveLifecycleTest.php`: a member holding
       a leave in any status (pending, approved, rejected) refuses permanent removal
       (the live `ContactController::hasHistory` branch) with deactivation offered;
       `getContact` returns leaves with `current` populated for an approved leave
@@ -274,17 +274,17 @@ accepted behavior unchanged; the attendance export follows the scoped feed.
 manager and a manage-permission holder — each sees exactly their tier's records on both
 pages (and in an exported file), with columns, filters and management actions unchanged.
 
-- [ ] T023 [US5] Scope `Modules/Ruby/App/Http/Controllers/NoticeController.php`:
+- [x] T023 [US5] Scope `Modules/Ruby/App/Http/Controllers/NoticeController.php`:
       `noticesQuery()` applies `ContactVisibility::ids($viewer, 'manage-notices')` —
       `null` adds no constraint, else `where(author_id IN ids OR contact_id IN ids)`
       (own records = issued or concerning); no other behavior changes (filters compose
       with the scope).
-- [ ] T024 [US5] Scope `Modules/Ruby/App/Http/Controllers/AttendanceController.php`:
+- [x] T024 [US5] Scope `Modules/Ruby/App/Http/Controllers/AttendanceController.php`:
       `attendanceQuery()` applies `ContactVisibility::ids($viewer,
       'manage-attendance-settings')` — `null` adds no constraint, else
       `whereIn('r_punches.contact_id', ids)`; the export pipeline runs the same base
       query, so it scopes automatically; no other behavior changes.
-- [ ] T025 [US5] Tests `tests/Feature/Ruby/VisibilityScopeTest.php` (StaffTestCase
+- [x] T025 [US5] Tests `tests/Feature/Ruby/VisibilityScopeTest.php` (StaffTestCase
       harness): the three tiers on the notices feed (employee sees only records issued
       by or concerning them; department manager additionally sees managed departments'
       members' records — both recipient- and author-side; manage-permission holder sees
@@ -292,7 +292,7 @@ pages (and in an exported file), with columns, filters and management actions un
       all); the member name filter never surfaces out-of-scope records on either page;
       the attendance export mirrors the scoped feed (headers-only for a zero-scope
       viewer).
-- [ ] T026 [US5] Update the existing scoped-feed tests for the new rule:
+- [x] T026 [US5] Update the existing scoped-feed tests for the new rule:
       `tests/Feature/Ruby/NoticePageTest.php` and `NoticeLifecycleTest.php` (grant
       `manage-notices` to the org-wide actor or use a linked viewer; add own/department
       tier assertions), and `AttendanceTestCase.php` helpers plus
@@ -306,10 +306,10 @@ pages (and in an exported file), with columns, filters and management actions un
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T027 [P] Run the full suite and Pint (`php artisan test`, `vendor/bin/pint`);
+- [x] T027 [P] Run the full suite and Pint (`php artisan test`, `vendor/bin/pint`);
       fix any fallout — the regression guard (no EN behavior changes beyond the
       mandated scoping and the account-contract hardening).
-- [ ] T028 [P] Docs branch update (constitution documentation gate): the leaves page,
+- [x] T028 [P] Docs branch update (constitution documentation gate): the leaves page,
       the personnel-pages visibility rule and the structural account linkage, in the
       same change or a linked follow-up commit.
 - [ ] T029 Run the quickstart.md validation flow (manual/e2e EN + AR/RTL walk on the

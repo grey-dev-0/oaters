@@ -312,10 +312,9 @@ pages (and in an exported file), with columns, filters and management actions un
 - [x] T028 [P] Docs branch update (constitution documentation gate): the leaves page,
       the personnel-pages visibility rule and the structural account linkage, in the
       same change or a linked follow-up commit.
-- [ ] T029 Run the quickstart.md validation flow (manual/e2e EN + AR/RTL walk on the
+- [x] T029 Run the quickstart.md validation flow (manual/e2e EN + AR/RTL walk on the
       dockerized LEMP + Orca browser per the spec's SC-004), then mark the spec status
       accordingly.
-
 ---
 
 ## Dependencies & Execution Order

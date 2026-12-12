@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-09
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Let's implement Ruby's \"Leaves\" page in spec #5, it provides the functionality to manage personnel leaves by HR managers, and request leaves by all personnel, it supports multiple types of leaves like annual, sick, emeergency, etc.."
 

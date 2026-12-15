@@ -26,7 +26,7 @@
             <template #label>{{trans('common::words.personnel')}}</template>
             <nav-item @if(Route::is('ruby::attendance.index')) active @endif in-dropdown url="{{url('r/attendance')}}">{{trans('ruby::words.attendance')}}</nav-item>
             <nav-item @if(Route::is('ruby::notices.index')) active @endif in-dropdown url="{{url('r/notices')}}">{{trans('ruby::words.notices')}}</nav-item>
-            <nav-item in-dropdown url="{{url('r/leaves')}}">{{trans('ruby::words.leaves')}}</nav-item>
+            <nav-item @if(Route::is('ruby::leaves.index')) active @endif in-dropdown url="{{url('r/leaves')}}">{{trans('ruby::words.leaves')}}</nav-item>
             <nav-item in-dropdown url="{{url('r/visas')}}">{{trans('ruby::words.visas')}}</nav-item>
         </nav-item>
         <nav-item>
@@ -43,7 +43,7 @@
         </nav-item>
         <template #right>
             <nav-item>
-                <template #label>{{auth()->user()->contact->name}}</template>
+                <template #label>{{auth()->user()->contact->name ?? auth()->user()->username}}</template>
                 <nav-item in-dropdown url="{{url('s/logout')}}">{{trans('sapphire::admin.login.logout')}}</nav-item>
             </nav-item>
         </template>

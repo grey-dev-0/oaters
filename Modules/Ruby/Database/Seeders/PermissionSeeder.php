@@ -25,6 +25,7 @@ class PermissionSeeder extends Seeder
             ['name' => 'view-recruitment', 'guard_name' => 'web'],
             ['name' => 'manage-attendance-settings', 'guard_name' => 'web'],
             ['name' => 'manage-notices', 'guard_name' => 'web'],
+            ['name' => 'manage-leaves', 'guard_name' => 'web'],
         ])->map(fn ($permission) => Permission::firstOrCreate($permission));
 
         // Getting all roles involved with ruby module.
@@ -35,11 +36,11 @@ class PermissionSeeder extends Seeder
         // Authorizing corresponding roles to their relevant permissions.
         $rolePermissions = [
             'general-manager' => $permissions,
-            'financial-manager' => $permissions->whereNotIn('name', ['view-recruitment', 'manage-attendance-settings', 'manage-notices']),
+            'financial-manager' => $permissions->whereNotIn('name', ['view-recruitment', 'manage-attendance-settings', 'manage-notices', 'manage-leaves']),
             'hr-manager' => $permissions,
             'director' => $permissions->whereIn('name', ['ruby', 'view-personnel', 'view-notices', 'view-leaves', 'view-attendance']),
             'team-lead' => $permissions->whereIn('name', ['ruby', 'view-personnel', 'view-notices', 'view-leaves', 'view-attendance']),
-            'accountant' => $permissions->whereNotIn('name', ['view-recruitment', 'manage-notices']),
+            'accountant' => $permissions->whereNotIn('name', ['view-recruitment', 'manage-notices', 'manage-leaves']),
             'hr-assistant' => $permissions,
             'employee' => $permissions->whereIn('name', ['ruby', 'view-notices', 'view-leaves', 'view-attendance']),
         ];

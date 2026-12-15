@@ -52,6 +52,12 @@ class StaffTestCase extends TestCase
      */
     protected function postAjax(string $uri, array $data = [])
     {
+        // yajra's request utility is a singleton that captures the request it
+        // is first built with. A test method may post several DataTables feeds
+        // with different column layouts, so it must be forgotten to read the
+        // current request's columns (production rebuilds it per request).
+        $this->app->forgetInstance('datatables.request');
+
         return $this->post($uri, $data, [
             'X-Requested-With' => 'XMLHttpRequest',
             'Accept' => 'application/json',

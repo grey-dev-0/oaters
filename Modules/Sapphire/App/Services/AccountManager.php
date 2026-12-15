@@ -3,6 +3,7 @@
 namespace Modules\Sapphire\App\Services;
 
 use Exception;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Modules\Common\App\Models\Contact;
 use Modules\Sapphire\App\Models\User;
@@ -16,9 +17,14 @@ class AccountManager
     /**
      * Provisions a platform account for the given contact and links it.
      *
+     * An account only ever exists with a live contact link (FR-020, spec
+     * 005): unknown contacts are refused, and so are already-linked ones -
+     * re-provisioning would orphan the previous login as a contactless
+     * account. The account and the link are created atomically.
+     *
      * @param  int[]  $roleIds  Role IDs granting the account its access.
      *
-     * @throws AccountException Username already exists.
+     * @throws AccountException Username taken, contact missing or already linked.
      */
     public static function provision(int $contactId, string $username, string $password, array $roleIds = []): void
     {
@@ -26,9 +32,16 @@ class AccountManager
             throw new AccountException('username-taken');
         }
 
-        $user = User::create(['username' => $username, 'password' => Hash::make($password), 'active' => true]);
-        $user->assignRole($roleIds);
-        Contact::whereKey($contactId)->update(['user_id' => $user->id]);
+        $contact = Contact::whereKey($contactId)->whereNull('user_id')->first();
+        if ($contact === null) {
+            throw new AccountException(Contact::whereKey($contactId)->exists() ? 'already-linked' : 'contact-missing');
+        }
+
+        DB::transaction(function () use ($contact, $username, $password, $roleIds) {
+            $user = User::create(['username' => $username, 'password' => Hash::make($password), 'active' => true]);
+            $user->assignRole($roleIds);
+            $contact->update(['user_id' => $user->id]);
+        });
     }
 
     /**

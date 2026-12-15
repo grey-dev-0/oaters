@@ -33,7 +33,7 @@
                     <dt-column name="subordinates_count" data="subordinates_count" :searchable="false">{{trans('common::words.members')}}</dt-column>
                     <dt-column name="vacancies_count" data="vacancies_count" :searchable="false">{{trans('ruby::words.vacancies')}}</dt-column>
                     <dt-column name="created_at" data="created_at" :searchable="false">{{trans('common::words.created_at')}}</dt-column>
-                    <dt-column :orderable="false" :searchable="false" class-name="nowrap" name="actions" data="actions">{{trans('common::words.actions')}}</dt-column>
+                    <dt-column :orderable="false" :searchable="false" class-name="nowrap text-right" name="actions" data="actions">{{trans('common::words.actions')}}</dt-column>
                 </vue-datatable>
             </card>
         </div>

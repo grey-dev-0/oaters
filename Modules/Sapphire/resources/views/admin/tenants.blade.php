@@ -29,7 +29,7 @@
                     <dt-column name="d.domain" data="domain">{{trans('common::words.subdomain')}}</dt-column>
                     <dt-column name="tenants.created_at" data="created_at" :searchable="false">{{trans('common::words.joined_at')}}</dt-column>
                     <dt-column name="expires_at" data="expires_at" :searchable="false">{{trans('common::words.expires_at')}}</dt-column>
-                    <dt-column :orderable="false" :searchable="false" class-name="nowrap" name="actions" data="actions">{{trans('common::words.actions')}}</dt-column>
+                    <dt-column :orderable="false" :searchable="false" class-name="nowrap text-right" name="actions" data="actions">{{trans('common::words.actions')}}</dt-column>
                 </vue-datatable>
             </card>
         </div>

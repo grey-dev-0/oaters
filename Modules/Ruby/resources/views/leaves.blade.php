@@ -39,7 +39,7 @@
                     <dt-column name="status" :data="renderStatus" :searchable="false">{{trans('ruby::leaves.status')}}</dt-column>
                     <dt-column name="r_leaves.starts_at" :data="renderStartsAt" :searchable="false">{{trans('ruby::leaves.starts_at')}}</dt-column>
                     <dt-column name="r_leaves.ends_at" :data="renderEndsAt" :searchable="false">{{trans('ruby::leaves.ends_at')}}</dt-column>
-                    <dt-column :orderable="false" :searchable="false" class-name="nowrap" name="actions" data="actions">{{trans('common::words.actions')}}</dt-column>
+                    <dt-column :orderable="false" :searchable="false" class-name="nowrap text-right" name="actions" data="actions">{{trans('common::words.actions')}}</dt-column>
                 </vue-datatable>
             </card>
         </div>

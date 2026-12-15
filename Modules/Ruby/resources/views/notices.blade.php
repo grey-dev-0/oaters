@@ -37,7 +37,7 @@
                     <dt-column name="content" :data="renderContent" :searchable="false" :orderable="false">{{trans('ruby::notices.content')}}</dt-column>
                     <dt-column name="payrollPayment.paid_at" :data="renderPayment" :searchable="false" :orderable="false">{{trans('ruby::notices.payment')}}</dt-column>
                     <dt-column name="r_notices.created_at" data="created_at" :searchable="false">{{trans('common::words.created_at')}}</dt-column>
-                    <dt-column :orderable="false" :searchable="false" class-name="nowrap" name="actions" data="actions">{{trans('common::words.actions')}}</dt-column>
+                    <dt-column :orderable="false" :searchable="false" class-name="nowrap text-right" name="actions" data="actions">{{trans('common::words.actions')}}</dt-column>
                 </vue-datatable>
             </card>
         </div>

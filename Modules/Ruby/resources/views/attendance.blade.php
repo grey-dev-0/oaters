@@ -40,7 +40,7 @@
                     <dt-column name="type" :data="renderType">{{trans('common::words.type')}}</dt-column>
                     <dt-column name="r_punches.latency" data="punctuality" :searchable="false">{{trans('ruby::attendance.punctuality')}}</dt-column>
                     <dt-column name="r_punches.created_at" data="created_at" :searchable="false">{{trans('common::words.created_at')}}</dt-column>
-                    <dt-column :orderable="false" :searchable="false" class-name="nowrap" name="actions" data="actions">{{trans('common::words.actions')}}</dt-column>
+                    <dt-column :orderable="false" :searchable="false" class-name="nowrap text-right" name="actions" data="actions">{{trans('common::words.actions')}}</dt-column>
                 </vue-datatable>
             </card>
         </div>

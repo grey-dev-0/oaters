@@ -80,7 +80,9 @@ independent of each other.**
       unconstrained; everyone else `whereHas('document.applicant', id = viewer
       contact id)`; contactless non-holders → zero rows), `addColumn('actions',
       ruby::actions.credentials)`, each row's document
-      `setAppends(['download_url'])`, and the filters — member name
+      `setAppends(['download_url'])` applied **per-row through the feed** (an
+      `editColumn` — never a global `Document::$appends`, which would change every
+      serialization of the model), and the filters — member name
       (`document.applicant.contact.name` key, whereHas withTrashed like), type
       (`whereIn('credential_type_id')`), status (four-value SQL date mapping:
       upcoming/current/expiring/expired), start-date range via
@@ -99,6 +101,8 @@ independent of each other.**
       leaves anatomy: breadcrumb + card (color per the module palette) with the
       Record toolbar button inside `@can('manage-credentials')`; `vue-datafilter`
       with member (text, name `document.applicant.contact.name`), type (select,
+      name **`credential_type_id`** — the dt-filter and its dt-column MUST share
+      this exact key, the stored column, for the F-104-guarded filter to bind;
       options from the types), status (select — upcoming/current/expiring/expired)
       and start-date (date) filters; `vue-datatable` (default sort `[[3, 'desc']]` —
       newest start first) with columns member (`document.applicant.contact.name`),
@@ -137,7 +141,8 @@ independent of each other.**
       non-holder sees the empty state; the member filter never surfaces out-of-scope
       rows; deactivated members' credentials stay listed with names; manage POSTs
       return 403 without the permission while the page and feed stay open to every
-      module user.
+      module user; a plain document (no credential) of an in-scope member never
+      appears in the feed — FR-007's negative boundary.
 
 ---
 
@@ -174,7 +179,10 @@ independent of each other.**
       stores and reads current with the indicator; inverted range, missing member/
       type/title/file/start refuse with localized 422s (Arabic session for one);
       a second manage holder records for any active member; inactive member
-      selection refused (unchanged member on edit allowed — T019 exercises it).
+      selection refused (unchanged member on edit allowed — T019 exercises it);
+      two overlapping same-type credentials of one member both store and both read
+      current (the deliberate no-uniqueness decision, spec edge case); a same-day
+      start/end (one-day validity) credential stores and reads current.
 
 ---
 

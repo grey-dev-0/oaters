@@ -89,7 +89,12 @@ for it.
 
 ## Outcome
 
-**4 findings**: A1 (HIGH, resolved in-session — branch base), C1 (MEDIUM), C2
-(MEDIUM), C3 (LOW), C4 (LOW). Nothing blocking; C1–C4 are one-task amendments each.
-The plan, data model and task set are implementable as written — with the amendments,
-acceptance-test coverage matches the spec one-to-one.
+**4 findings**: A1 (HIGH, resolved in-session — branch base reset to `origin/main`),
+C1 (MEDIUM), C2 (MEDIUM), C3 (LOW), C4 (LOW). Nothing blocking.
+
+**Amended (user decision, 2026-12-17)**: C1–C4 are folded into the task set —
+T007 pins the per-row `download_url` editColumn mechanism (C3), T009 pins the
+`credential_type_id` filter/column key (C2), T012 asserts the plain-document
+negative boundary (C4), and T017 asserts the overlap-allowed and same-day edge
+cases (C1). With the amendments, acceptance-test coverage matches the spec
+one-to-one and the task set is ready for `/speckit.implement`.

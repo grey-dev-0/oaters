@@ -232,3 +232,13 @@ independent of each other.**
       download flows, statuses incl. expiring-soon and never-expires, deactivated
       members, retention refusal), then mark the spec status accordingly
       (`specs/006-credentials-page/spec.md`).
+
+---
+
+## Phase 7: Convergence
+
+- [ ] T025 Remove the unused `CredentialType::getSystemAttribute()` accessor, or
+      consume it where the fixed set's system-ness is asserted
+      (`CredentialTypeTest`) — nothing reads `->system` today; tests and the
+      page badge colors read the `key` column directly, and unused options
+      must be justified or dropped per Constitution VI (unrequested).

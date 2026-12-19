@@ -227,7 +227,7 @@ independent of each other.**
       the routes table carries no type-write route.
 - [x] T023 Run the full suite (`php artisan test`) and Pint on every touched file;
       fix regressions until green (expected: 133 existing + the new classes).
-- [ ] T024 Run the quickstart.md validation flow (manual/e2e EN + AR/RTL walk on the
+- [x] T024 Run the quickstart.md validation flow (manual/e2e EN + AR/RTL walk on the
       dockerized LEMP + Orca browser — the two tiers, the record/edit/delete/
       download flows, statuses incl. expiring-soon and never-expires, deactivated
       members, retention refusal), then mark the spec status accordingly

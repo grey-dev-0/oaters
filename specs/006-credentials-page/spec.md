@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-15
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Let's start the new spec 6 to implement Ruby's Visas (Residencies) management page, based on the currently set schema." — corrected in-session: no visa/residency structure exists in the schema, so this feature **creates** it, following the user-directed credential design below.
 

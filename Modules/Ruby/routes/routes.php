@@ -57,6 +57,16 @@ Route::group(['middleware' => ['auth', 'can:ruby']], function () {
         Route::post('delete', 'LeaveController@postDelete')->name('delete')->middleware('can:manage-leaves');
     });
 
+    Route::prefix('credentials')->as('credentials.')->group(function () {
+        Route::get('/', 'CredentialController@getIndex')->name('index');
+        Route::post('/', 'CredentialController@postIndex');
+        // Two-tier visibility (FR-014) scopes the feed itself; writes are
+        // HR-authoritative - manage-credential holders only.
+        Route::post('create', 'CredentialController@postCreateOrUpdate')->name('create')->middleware('can:manage-credentials');
+        Route::post('update', 'CredentialController@postCreateOrUpdate')->name('update')->middleware('can:manage-credentials');
+        Route::post('delete', 'CredentialController@postDelete')->name('delete')->middleware('can:manage-credentials');
+    });
+
     Route::prefix('documents')->as('documents.')->group(function () {
         Route::get('download/{filename}', 'DocumentController@getDocument')->name('download');
     });

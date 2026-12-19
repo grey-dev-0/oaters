@@ -5,7 +5,7 @@ return [
     'attendance' => 'Attendance',
     'notices' => 'Notices',
     'leaves' => 'Leaves',
-    'visas' => 'Visas',
+    'credentials' => 'Credentials',
     'payroll' => 'Payroll',
     'salaries' => 'Salaries',
     'recruitment' => 'Recruitment',

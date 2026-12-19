@@ -32,6 +32,16 @@ class Document extends Model
         return $this->belongsTo(Applicant::class);
     }
 
+    /**
+     * The credential extension of this document (1:1, the r_applicants
+     * pattern): present only when the document is a credential - a plain
+     * document carries none.
+     */
+    public function credential()
+    {
+        return $this->hasOne(Credential::class, 'id');
+    }
+
     public function getDownloadUrlAttribute()
     {
         return route('ruby::documents.download', $this->filename);

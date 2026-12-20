@@ -237,7 +237,7 @@ independent of each other.**
 
 ## Phase 7: Convergence
 
-- [ ] T025 Remove the unused `CredentialType::getSystemAttribute()` accessor, or
+- [x] T025 Remove the unused `CredentialType::getSystemAttribute()` accessor, or
       consume it where the fixed set's system-ness is asserted
       (`CredentialTypeTest`) — nothing reads `->system` today; tests and the
       page badge colors read the `key` column directly, and unused options

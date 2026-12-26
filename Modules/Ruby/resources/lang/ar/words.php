@@ -5,7 +5,7 @@ return [
     'attendance' => 'الحضور',
     'notices' => 'الإشعارات',
     'leaves' => 'الإجازات',
-    'visas' => 'التأشيرات',
+    'credentials' => 'المستندات الرسمية',
     'payroll' => 'الرواتب',
     'salaries' => 'الرواتب',
     'recruitment' => 'التوظيف',

@@ -49,6 +49,12 @@ schema question — whether the type vocabulary should gain a *deduction* class
   right — the seeding grants this initial distribution through the standard
   permission machinery, and any future role-management capability can
   reassign it to other roles without code changes.
+- Q: Who should be able to open the components page — everyone with module
+  access, or only the holders of the payroll view right? → A: The payroll
+  view right — general manager, financial manager, HR manager, HR assistant
+  and accountant; employees, directors and team leads cannot reach the page.
+  The first route to enforce the payroll view permission, setting the
+  audience pattern for the payroll section's pages.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -185,7 +191,9 @@ delete a used one (refused with the usage explained; compositions intact).
 
 - **FR-001**: The components page MUST be reachable from the existing Payroll
   → Components navbar entry — today a dead link — and MUST be limited to
-  users holding the payroll view right.
+  users holding the payroll view right (general manager, financial manager,
+  HR manager, HR assistant and accountant; user decision, 2026-12-26 — the
+  first route in the module to enforce the payroll view permission).
 - **FR-002**: The list MUST show one row per definition with the title
   resolved in the active language, the type as a localized, visually
   distinguishable label, and the number of salary compositions using the
@@ -272,11 +280,11 @@ delete a used one (refused with the usage explained; compositions intact).
   seeded, and the empty state is the honest first screen.
 - List ordering (informed default): grouped readably by type, then title —
   no timestamps exist on the definitions to order by recency.
-- View gate (informed default): the page requires the payroll view right —
-  the unused payroll-view permission in the matrix is the designed audience
-  marker (general manager, financial manager, HR manager, HR assistant,
-  accountant); revisit in clarification if the page should follow the
-  module-wide gate of the current pages instead.
+- View gate (user decision, 2026-12-26): the page requires the payroll view
+  right — the payroll audience (general manager, financial manager, HR
+  manager, HR assistant, accountant). This is the first route to enforce the
+  payroll view permission, setting the audience pattern for the payroll
+  section's future pages; the manage tier (FR-009) sits on top of it.
 - The schema-contract models for the payroll tables are incomplete skeletons
   today (no table bindings or relations); completing the ones this page
   consumes is plan-level work, exactly as the leaves and credentials

@@ -29,9 +29,9 @@
             <nav-item @if(Route::is('ruby::leaves.index')) active @endif in-dropdown url="{{url('r/leaves')}}">{{trans('ruby::words.leaves')}}</nav-item>
             <nav-item @if(Route::is('ruby::credentials.index')) active @endif in-dropdown url="{{url('r/credentials')}}">{{trans('ruby::words.credentials')}}</nav-item>
         </nav-item>
-        <nav-item>
+        <nav-item @if(Route::is('ruby::components.*')) active @endif>
             <template #label>{{trans('ruby::words.payroll')}}</template>
-            <nav-item in-dropdown url="{{url('r/components')}}">{{trans('common::words.components')}}</nav-item>
+            <nav-item @if(Route::is('ruby::components.index')) active @endif in-dropdown url="{{url('r/components')}}">{{trans('common::words.components')}}</nav-item>
             <nav-item in-dropdown url="{{url('r/salaries')}}">{{trans('ruby::words.salaries')}}</nav-item>
             <nav-item in-dropdown url="{{url('r/payments')}}">{{trans('common::words.payments')}}</nav-item>
         </nav-item>

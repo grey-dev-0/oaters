@@ -2,17 +2,26 @@
 
 namespace Modules\Ruby\App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PaymentComponent extends Model
 {
-    use HasFactory;
+    /**
+     * The per-payment component rows (payment + payroll component + amount)
+     * - a composite-key table read here through the component's count
+     * relation and the delete guard.
+     *
+     * {@inheritdoc}
+     */
+    public $timestamps = false;
 
-    protected $fillable = [];
+    /**
+     * {@inheritdoc}
+     */
+    protected $table = 'r_payment_components';
 
-    protected static function newFactory()
-    {
-        return \Modules\Ruby\Database\factories\PaymentComponentFactory::new();
-    }
+    /**
+     * {@inheritdoc}
+     */
+    protected $guarded = [];
 }

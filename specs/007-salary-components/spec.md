@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-26
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Let's move on to the next spec 007, where we implement the Payroll's Salary Components page in Ruby, these would be the definitions of components comprising employees' salaries, let's check the current schema - preferably from the database as all migrations have already run there - to see if we need to change it or use it as is to define the components mentioned."
 

@@ -2,17 +2,22 @@
 
 namespace Modules\Ruby\App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PayrollComponentLocale extends Model
 {
-    use HasFactory;
+    /**
+     * {@inheritdoc}
+     */
+    public $timestamps = false;
 
-    protected $fillable = [];
+    /**
+     * {@inheritdoc}
+     */
+    protected $table = 'r_payroll_component_locales';
 
-    protected static function newFactory()
-    {
-        return \Modules\Ruby\Database\factories\PayrollComponentLocaleFactory::new();
-    }
+    /**
+     * {@inheritdoc}
+     */
+    protected $guarded = [];
 }

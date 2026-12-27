@@ -55,6 +55,11 @@ models, matching T001.
 
 **2 findings**: C1 (MEDIUM — the Vite build prerequisite for the page tests),
 C2 (LOW — dead factory references on the two minimally-completed models).
-Nothing blocking; both are one-line task amendments. The plan, data model and
-task set are implementable as written — with the amendments, acceptance-test
-coverage matches the spec one-to-one.
+Nothing blocking.
+
+**Amended (user decision, 2026-12-27)**: both findings are folded into the
+task set — T011 pins the `npm run development` build step before the page
+tests (C1), and T002 drops the dead factory references on
+`SalaryComponent`/`PaymentComponent` (C2, matching T001's Constitution VI
+cleanup). With the amendments, acceptance-test coverage matches the spec
+one-to-one and the task set is ready for `/speckit.implement`.

@@ -28,8 +28,10 @@ dependencies with siblings in the same phase). `[US*]` maps to the spec's user s
       `Modules/Ruby/App/Models/SalaryComponent.php` and
       `Modules/Ruby/App/Models/PaymentComponent.php` — each gains `$table`
       (`r_salary_components` / `r_payment_components`), `$guarded = []` and
-      `$timestamps = false` (composite-key pivots, read-only here). `Salary` and
-      `PayrollPayment` stay untouched.
+      `$timestamps = false` (composite-key pivots, read-only here), and
+      **drops its dead `HasFactory`/`newFactory` references** (the factory
+      classes exist nowhere — the same Constitution VI cleanup as T001).
+      `Salary` and `PayrollPayment` stay untouched.
 - [ ] T003 [P] Extend `Modules/Ruby/Database/Seeders/PermissionSeeder.php`: add
       `manage-payroll-components` (guard `web`, `Permission::firstOrCreate`) with
       the **inverse distribution** (user decision, 2026-12-26) — general manager,
@@ -113,9 +115,11 @@ independent of each other.**
       `deleteComponent` (bootbox `confirm_delete` → runAction);
       `runAction`/`actionError` (danger toast on 422s); `renderActions`
       wiring (renderVueTemplate with the handlers).
-- [ ] T011 Create `tests/Feature/Ruby/CredentialPageTest`-style
-      `tests/Feature/Ruby/ComponentPageTest.php` (staff harness; grant
-      `view-payroll` + `manage-payroll-components` ad hoc): the list renders
+- [ ] T011 Create `tests/Feature/Ruby/ComponentPageTest.php` on the
+      `CredentialPageTest` pattern (staff harness; grant `view-payroll` +
+      `manage-payroll-components` ad hoc; **run `npm run development` first** —
+      the Vite manifest must include the new `components.js` bundle before the
+      page renders, the 006 lesson): the list renders
       the localized title (under both session locales), the type label and
       the usage count, ordered type-then-title; the type filter narrows
       exactly; usage counts reflect seeded compositions; the page is refused

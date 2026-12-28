@@ -2,17 +2,26 @@
 
 namespace Modules\Ruby\App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class SalaryComponent extends Model
 {
-    use HasFactory;
+    /**
+     * The composition pivot (salary + payroll component + amount) - a
+     * composite-key table read here through the component's count relation
+     * and the delete guard.
+     *
+     * {@inheritdoc}
+     */
+    public $timestamps = false;
 
-    protected $fillable = [];
+    /**
+     * {@inheritdoc}
+     */
+    protected $table = 'r_salary_components';
 
-    protected static function newFactory()
-    {
-        return \Modules\Ruby\Database\factories\SalaryComponentFactory::new();
-    }
+    /**
+     * {@inheritdoc}
+     */
+    protected $guarded = [];
 }

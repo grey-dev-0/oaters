@@ -67,6 +67,18 @@ Route::group(['middleware' => ['auth', 'can:ruby']], function () {
         Route::post('delete', 'CredentialController@postDelete')->name('delete')->middleware('can:manage-credentials');
     });
 
+    Route::prefix('components')->as('components.')->middleware('can:view-payroll')->group(function () {
+        Route::get('/', 'ComponentController@getIndex')->name('index');
+        Route::post('/', 'ComponentController@postIndex');
+        Route::get('{component}', 'ComponentController@getComponent')->where('component', '[0-9]+')->name('component');
+        // The payroll-domain manage tier (FR-009) - definitions are
+        // reference data, edited by general/financial management and
+        // accountants.
+        Route::post('create', 'ComponentController@postCreateOrUpdate')->name('create')->middleware('can:manage-payroll-components');
+        Route::post('update', 'ComponentController@postCreateOrUpdate')->name('update')->middleware('can:manage-payroll-components');
+        Route::post('delete', 'ComponentController@postDelete')->name('delete')->middleware('can:manage-payroll-components');
+    });
+
     Route::prefix('documents')->as('documents.')->group(function () {
         Route::get('download/{filename}', 'DocumentController@getDocument')->name('download');
     });
